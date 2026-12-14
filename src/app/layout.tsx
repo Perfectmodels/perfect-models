@@ -1,3 +1,4 @@
+import ParfaitGuideScript from "next/script";
 import type { Metadata, Viewport } from 'next';
 import { Cormorant_Garamond, Manrope } from 'next/font/google';
 import '../index.css';
@@ -76,7 +77,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <JsonLd data={[buildOrganizationJsonLd(config), buildWebsiteJsonLd(config)]} />
         <noscript>JavaScript est nécessaire pour les fonctions interactives de ce site.</noscript>
         <ClientShell initialData={initialData}>{children}</ClientShell>
-      </body>
+      <ParfaitGuideScript src="/parfait-guide-v1.js" strategy="afterInteractive" /></body>
     </html>
   );
 }
