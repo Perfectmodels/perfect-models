@@ -16,14 +16,14 @@
 }
 
 @layer components {
-  .page-container { @apply max-w-[1700px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 py-16 sm:py-24 lg:py-32; }
-  .section-label { @apply text-pm-wine text-[9px] font-black tracking-[0.38em] sm:tracking-[0.45em] uppercase mb-4 sm:mb-7 block; }
+  .page-container { @apply max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12 xl:px-16 py-16; }
+  .section-label { @apply text-pm-wine text-[9px] font-bold tracking-[0.12em] uppercase mb-4 sm:mb-7 block; }
 
   .btn-premium { @apply relative overflow-hidden px-6 sm:px-10 lg:px-12 py-4 sm:py-5 font-bold uppercase tracking-[0.2em] sm:tracking-[0.28em] text-[9px] sm:text-[10px] transition-all duration-500 border border-pm-gold/45 hover:border-pm-gold hover:text-pm-dark z-10 inline-block text-center cursor-pointer; }
   .btn-premium::before { content: ''; @apply absolute inset-0 bg-pm-gold translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] -z-10; }
   .btn-premium:hover::before { @apply translate-y-0; }
 
-  .glass-card { @apply bg-white/75 backdrop-blur-2xl border border-pm-ink/10 shadow-[0_24px_70px_rgba(91,46,37,.08)]; }
+  .glass-card { @apply bg-white border border-pm-ink/15; }
   .gold-gradient-text { @apply text-pm-gold-light; }
   .admin-label { @apply block text-[10px] font-black text-pm-wine/70 uppercase tracking-[0.2em] mb-2; }
   .admin-input, .admin-textarea, .admin-select { @apply w-full bg-transparent border-b border-pm-ink/15 py-3 px-0 text-pm-ink transition-all duration-500 placeholder:text-pm-ink/25 focus:outline-none focus:border-pm-coral; }
@@ -41,9 +41,9 @@
   .editorial-rule { @apply border-t border-current/15; }
   .editorial-panel { @apply border border-current/10 bg-transparent; }
 
-  .control-card { @apply rounded-[1.6rem] border border-pm-ink/[.08] bg-white/80 p-5 shadow-[0_18px_55px_rgba(91,46,37,.07)] sm:p-6; }
+  .control-card { @apply rounded-lg border border-pm-ink/15 bg-white p-5 sm:p-6; }
   .control-kicker { @apply text-[9px] font-extrabold uppercase tracking-[.24em] text-pm-wine/65; }
-  .control-button { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-pm-ink px-5 py-3 text-[9px] font-black uppercase tracking-[.18em] text-white transition hover:-translate-y-0.5 hover:bg-pm-wine; }
+  .control-button { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-sm bg-pm-wine px-5 py-3 text-[9px] font-black uppercase tracking-[.18em] text-white transition hover:-translate-y-0.5 hover:bg-pm-wine; }
   .control-button--soft { @apply bg-pm-peach text-pm-wine hover:bg-pm-coral-soft hover:text-pm-ink; }
 
   .brand-gradient { background: linear-gradient(110deg, #7d1f4d 0%, #e64c78 31%, #f25f4b 54%, #f2a43a 76%, #147d75 100%); }

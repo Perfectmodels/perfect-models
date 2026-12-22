@@ -1,6 +1,6 @@
 import ParfaitGuideScript from "next/script";
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, Manrope } from 'next/font/google';
+import { Cormorant_Garamond, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import '../index.css';
 import '../brand-monochrome.css';
 import ClientShell from './ClientShell';
@@ -16,12 +16,14 @@ const displayFont = Cormorant_Garamond({
   variable: '--font-pmm-display',
 });
 
-const sansFont = Manrope({
+const sansFont = Plus_Jakarta_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700', '800'],
   display: 'swap',
   variable: '--font-pmm-sans',
 });
+
+const monoFont = JetBrains_Mono({ subsets: ['latin'], weight: ['400','500','600'], display: 'swap', variable: '--font-pmm-mono' });
 
 const googleVerification = process.env.GOOGLE_SITE_VERIFICATION || process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined;
 
@@ -67,12 +69,12 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#050505', colorScheme: 'light' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#0E3B2E', colorScheme: 'light' };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const [config, initialData] = await Promise.all([getSiteRuntimeConfig(), getPublicAppState()]);
   return (
-    <html lang={config.language} className={`${displayFont.variable} ${sansFont.variable}`}>
+    <html lang={config.language} className={`${displayFont.variable} ${sansFont.variable} ${monoFont.variable}`}>
       <body className="font-montserrat">
         <JsonLd data={[buildOrganizationJsonLd(config), buildWebsiteJsonLd(config)]} />
         <noscript>JavaScript est nécessaire pour les fonctions interactives de ce site.</noscript>

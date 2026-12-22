@@ -35,19 +35,19 @@ export default function CastingPipelineBoard({ castingId, initialItems }: { cast
   };
 
   return <div className="min-w-0">
-    {error && <p role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm font-semibold text-red-800">{error}</p>}
+    {error && <p role="alert" className="mb-4 rounded-md border border-red-200 bg-red-50 p-3 text-sm font-semibold text-red-800">{error}</p>}
     <div className="grid min-w-0 gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
       {stages.map(([key,label]) => {
         const rows = items.filter((item) => item.stage === key);
-        return <section key={key} className="min-w-0 rounded-2xl bg-pm-ink/[.035] p-3">
+        return <section key={key} className="min-w-0 rounded-md bg-pm-ink/[.035] p-3">
           <div className="mb-3 flex min-w-0 items-center justify-between gap-2">
-            <h3 className="min-w-0 break-words text-[10px] font-black uppercase tracking-[.12em] text-pm-wine">{label}</h3>
-            <span className="shrink-0 rounded-full bg-white px-2 py-1 text-[10px] font-bold">{rows.length}</span>
+            <h3 className="min-w-0 break-words text-xs font-bold uppercase tracking-[.12em] text-pm-wine">{label}</h3>
+            <span className="shrink-0 rounded-sm bg-white px-2 py-1 text-[10px] font-bold">{rows.length}</span>
           </div>
           <div className="space-y-3">
-            {rows.map((item) => <article key={item.id} className="min-w-0 rounded-xl border border-pm-ink/10 bg-white p-3 shadow-sm">
+            {rows.map((item) => <article key={item.id} className="min-w-0 rounded-md border border-pm-ink/10 bg-white p-3 ">
               <div className="flex min-w-0 gap-3">
-                <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-pm-peach"><Image src={item.imageUrl || '/logo.svg'} alt="" fill sizes="48px" className="object-cover"/></div>
+                <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md bg-pm-peach"><Image src={item.imageUrl || '/logo.svg'} alt="" fill sizes="48px" className="object-cover"/></div>
                 <div className="min-w-0 flex-1"><p className="truncate text-sm font-bold">{item.name}</p><p className="mt-1 text-[10px] text-pm-ink/45">Match {item.score == null ? '—' : `${item.score}%`}</p></div>
               </div>
               <select aria-label={`Étape de ${item.name}`} value={item.stage} disabled={busy === item.id} onChange={(event) => void move(item,event.target.value)} className="mt-3 min-h-10 w-full min-w-0 rounded-lg border border-pm-ink/10 bg-pm-ivory px-2 text-xs font-semibold">

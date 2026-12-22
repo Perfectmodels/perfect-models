@@ -68,7 +68,7 @@ export default async function Page({ params }: PageProps) {
               <h1 className="mt-5 max-w-3xl font-playfair text-[clamp(4.2rem,8vw,8.5rem)] font-semibold leading-[.78] tracking-[-.06em]">{model.name}</h1>
               <p className="mt-7 text-xs font-extrabold uppercase tracking-[.12em] text-white/55">{model.gender} · {model.location || 'Libreville, Gabon'}</p>
               {(model.categories || []).length > 0 && <div className="mt-7 flex flex-wrap gap-2">{(model.categories || []).map((cat) => <span key={cat} className="rounded-full border border-pm-gold/40 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[.1em] text-pm-gold-light">{cat}</span>)}</div>}
-              <div className="mt-10"><Link href={`/contact?subject=Booking%20mannequin%20${encodeURIComponent(model.name)}`} className="pmm-button pmm-button--light">Demander un booking ↗</Link></div>
+              <div className="mt-10"><Link href={`/booker?talent=${encodeURIComponent(model.id)}`} className="pmm-button pmm-button--light">Demander un booking ↗</Link></div>
             </div>
             <div className="grid grid-cols-2 border-t border-white/12 pt-5 text-[10px] font-extrabold uppercase tracking-[.1em] text-white/45"><span>{model.height || 'Hauteur à confirmer'}</span><span className="text-right">Représenté par PMM</span></div>
           </div>
