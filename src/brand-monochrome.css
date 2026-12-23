@@ -210,3 +210,17 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .maison-admin *, .maison-public *, .maison-member * { transition-duration: 0.01ms!important; animation-duration: .01ms!important; animation-iteration-count: 1!important; }
 }
+
+/* Coordinated dark shell surfaces and accessible status/metric foregrounds. */
+.maison-admin :is(.maison-search-panel, .maison-search-trigger, .maison-mobile-close) {
+  background-color: var(--maison-dark-panel) !important;
+  color: var(--maison-dark-text) !important;
+  border-color: var(--maison-dark-border) !important;
+}
+.maison-admin-workspace [class~="bg-pm-sage"]:not([class~="text-pm-teal"]) {
+  background-color: var(--maison-dark-panel) !important;
+  color: var(--maison-dark-text);
+}
+.maison-admin-workspace [class~="bg-pm-mint"] [class~="text-pm-teal"] {
+  color: #A3D0BE !important;
+}

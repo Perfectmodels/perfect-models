@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useId, useState } from 'react';
+import React, { useId, useState } from 'react';
 
 interface BookingFormProps {
   prefilledModelName?: string;
@@ -18,7 +18,7 @@ const BookingForm: React.FC<BookingFormProps> = ({ prefilledModelName, modelId, 
     clientEmail: '',
     clientCompany: '',
     phone: '',
-    requestedModels: prefilledModelName || '',
+    requestedModels: '',
     startDate: '',
     endDate: '',
     projectType: 'Shooting photo',
@@ -26,10 +26,6 @@ const BookingForm: React.FC<BookingFormProps> = ({ prefilledModelName, modelId, 
   });
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [statusMessage, setStatusMessage] = useState('');
-
-  useEffect(() => {
-    setFormData((current) => ({ ...current, requestedModels: prefilledModelName || '' }));
-  }, [prefilledModelName]);
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData((current) => ({ ...current, [event.target.name]: event.target.value }));
@@ -50,7 +46,7 @@ const BookingForm: React.FC<BookingFormProps> = ({ prefilledModelName, modelId, 
       const response = await fetch('/api/intake/booking', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, modelId: modelId || null }),
+        body: JSON.stringify({ ...formData, requestedModels: prefilledModelName || formData.requestedModels, modelId: modelId || null }),
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(payload.error || 'La demande n’a pas pu être enregistrée.');
@@ -58,7 +54,7 @@ const BookingForm: React.FC<BookingFormProps> = ({ prefilledModelName, modelId, 
       setStatus('success');
       setStatusMessage('Demande de booking enregistrée. Notre équipe vous recontactera.');
       setFormData({
-        clientName: '', clientEmail: '', clientCompany: '', phone: '', requestedModels: prefilledModelName || '', startDate: '', endDate: '', projectType: 'Shooting photo', message: '',
+        clientName: '', clientEmail: '', clientCompany: '', phone: '', requestedModels: '', startDate: '', endDate: '', projectType: 'Shooting photo', message: '',
       });
       onSuccess?.();
     } catch (error) {
@@ -77,7 +73,7 @@ const BookingForm: React.FC<BookingFormProps> = ({ prefilledModelName, modelId, 
       </div>
       <div><label htmlFor={id('phone')} className={labelClass}>Téléphone</label><input id={id('phone')} name="phone" type="tel" autoComplete="tel" className={fieldClass} value={formData.phone} onChange={handleChange} /></div>
       <div><label htmlFor={id('clientCompany')} className={labelClass}>Société / marque</label><input id={id('clientCompany')} name="clientCompany" className={fieldClass} value={formData.clientCompany} onChange={handleChange} autoComplete="organization" /></div>
-      <div><label htmlFor={id('requestedModels')} className={labelClass}>Mannequin souhaité <span aria-hidden="true">*</span></label><input id={id('requestedModels')} name="requestedModels" className={fieldClass} value={formData.requestedModels} onChange={handleChange} required disabled={Boolean(prefilledModelName)} aria-describedby={prefilledModelName ? id('model-help') : undefined} />{prefilledModelName && <p id={id('model-help')} className="mt-2 text-sm text-pm-ink/50">Le mannequin est pré-sélectionné depuis sa fiche publique.</p>}</div>
+      <div><label htmlFor={id('requestedModels')} className={labelClass}>Mannequin souhaité <span aria-hidden="true">*</span></label><input id={id('requestedModels')} name="requestedModels" className={fieldClass} value={prefilledModelName || formData.requestedModels} onChange={handleChange} required disabled={Boolean(prefilledModelName)} aria-describedby={prefilledModelName ? id('model-help') : undefined} />{prefilledModelName && <p id={id('model-help')} className="mt-2 text-sm text-pm-ink/50">Le mannequin est pré-sélectionné depuis sa fiche publique.</p>}</div>
       <div><label htmlFor={id('projectType')} className={labelClass}>Type de projet</label><select id={id('projectType')} name="projectType" className={fieldClass} value={formData.projectType} onChange={handleChange}><option>Shooting photo</option><option>Défilé de mode</option><option>Publicité / campagne</option><option>Vidéo / audiovisuel</option><option>Événement / accueil</option><option>Essayage / showroom</option><option>Influence / contenu digital</option><option>Autre</option></select></div>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div><label htmlFor={id('startDate')} className={labelClass}>Date de début souhaitée</label><input id={id('startDate')} name="startDate" type="date" className={fieldClass} value={formData.startDate} onChange={handleChange} /></div>
