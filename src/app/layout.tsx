@@ -1,29 +1,16 @@
 import ParfaitGuideScript from "next/script";
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
+// Bundle the licensed variable fonts locally: builds must not depend on Google's font endpoint.
+import '@fontsource-variable/cormorant-garamond';
+import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/jetbrains-mono';
 import '../index.css';
 import '../brand-monochrome.css';
 import ClientShell from './ClientShell';
 import JsonLd from '@/components/JsonLd';
 import { absoluteRuntimeUrl, buildOrganizationJsonLd, buildWebsiteJsonLd, getSiteRuntimeConfig } from '@/lib/site-runtime';
 import { getPublicAppState } from '@/lib/public-app-state';
-
-const displayFont = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  style: ['normal', 'italic'],
-  display: 'swap',
-  variable: '--font-pmm-display',
-});
-
-const sansFont = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  display: 'swap',
-  variable: '--font-pmm-sans',
-});
-
-const monoFont = JetBrains_Mono({ subsets: ['latin'], weight: ['400','500','600'], display: 'swap', variable: '--font-pmm-mono' });
 
 const googleVerification = process.env.GOOGLE_SITE_VERIFICATION || process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined;
 
@@ -74,7 +61,7 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, them
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const [config, initialData] = await Promise.all([getSiteRuntimeConfig(), getPublicAppState()]);
   return (
-    <html lang={config.language} className={`${displayFont.variable} ${sansFont.variable} ${monoFont.variable}`}>
+    <html lang={config.language}>
       <body className="font-montserrat">
         <JsonLd data={[buildOrganizationJsonLd(config), buildWebsiteJsonLd(config)]} />
         <noscript>JavaScript est nécessaire pour les fonctions interactives de ce site.</noscript>

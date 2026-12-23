@@ -204,3 +204,10 @@ body:has(nav[aria-label="Navigation de gestion"]) [role="dialog"] > * {
     overflow-wrap: anywhere;
   }
 }
+
+/* Maison PMM type families are bundled from Fontsource at build time. */
+:root {
+  --font-pmm-display: "Cormorant Garamond Variable";
+  --font-pmm-sans: "Plus Jakarta Sans Variable";
+  --font-pmm-mono: "JetBrains Mono Variable";
+}
