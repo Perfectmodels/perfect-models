@@ -9,7 +9,8 @@ export const dynamic = 'force-dynamic';
 
 const socialLabel = (name: string) => name.charAt(0).toUpperCase() + name.slice(1);
 
-export default async function Page() {
+export default async function Page({ searchParams }: { searchParams: Promise<{ subject?: string }> }) {
+  const booking = (await searchParams).subject === 'booking';
   const [data, siteImages] = await Promise.all([getPublicAppState(), getPublicSiteImages()]);
   const contact = (data.contactInfo || {}) as { email?: string; phone?: string; address?: string };
   const social = (data.socialLinks || {}) as Record<string, string>;
@@ -20,8 +21,8 @@ export default async function Page() {
     <main className="min-h-screen bg-pm-ivory text-pm-ink">
       <VisualMasthead
         eyebrow="Contact · Perfect Models Management"
-        title="Parlons de votre"
-        accent="prochaine image."
+        title={booking ? "Booker un talent" : "Parlons de votre"}
+        accent={booking ? "Maison PMM" : "prochaine image."}
         description="Booking, production, presse, partenariat ou candidature : adressez votre demande directement à l’équipe avec le contexte, les délais et vos objectifs."
         images={images}
         tone="coral"
@@ -39,9 +40,9 @@ export default async function Page() {
             {Object.values(social).some(Boolean) && <div className="color-card bg-pm-peach"><p className="text-[8px] font-black uppercase tracking-[.2em] text-pm-wine">Suivre PMM</p><div className="mt-5 flex flex-wrap gap-2">{Object.entries(social).filter(([, url]) => url).map(([name, url]) => <a key={name} href={url} target="_blank" rel="noreferrer" className="rounded-full bg-white/70 px-4 py-2.5 text-[8px] font-black uppercase tracking-[.16em] text-pm-wine transition hover:bg-pm-wine hover:text-white">{socialLabel(name)} ↗</a>)}</div></div>}
           </aside>
 
-          <div id="contact-form" className="overflow-hidden rounded-[2rem] bg-pm-wine p-6 text-white shadow-[0_28px_70px_rgba(125,31,77,.18)] sm:p-9 lg:p-12">
+          <div id="contact-form" className="overflow-hidden rounded-lg bg-pm-wine p-6 text-white  sm:p-9 lg:p-12">
             <div className="mb-10 border-b border-white/12 pb-7"><div className="inline-flex rounded-full bg-pm-coral px-4 py-2 text-[8px] font-black uppercase tracking-[.2em]">Votre demande</div><h2 className="mt-5 font-playfair text-4xl font-semibold sm:text-6xl">Écrivez à l’agence.</h2><p className="mt-4 max-w-2xl text-sm leading-7 text-white/60">Décrivez le contexte, le besoin, les dates et les livrables attendus. L’équipe pourra ainsi vous orienter rapidement vers le bon service.</p></div>
-            <ContactForm />
+            <ContactForm initialSubject={booking ? "Booking mannequin" : ""} />
           </div>
         </div>
       </section>

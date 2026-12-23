@@ -37,7 +37,7 @@ export default function Footer({ runtimeData }: { runtimeData?: RuntimeData | nu
     <section className="border-b border-white/12">
       <div className="mx-auto grid max-w-[1700px] gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[1.3fr_.7fr] lg:items-end lg:px-12 xl:px-16">
         <div><p className="text-[9px] font-black uppercase tracking-[.32em] text-pm-gold-light">Perfect Models Management · Libreville</p><h2 className="mt-5 font-playfair text-[clamp(3.8rem,7vw,7.4rem)] font-semibold leading-[.82] tracking-[-.055em]">Un talent.<br />Une présence.</h2></div>
-        <div className="grid gap-3"><Link href="/contact?subject=booking" className="inline-flex min-h-12 items-center justify-center bg-pm-gold px-6 py-3 text-sm font-extrabold text-black">Booker un talent ↗</Link><Link href="/inscription/mannequin" className="inline-flex min-h-12 items-center justify-center border border-pm-gold/55 px-6 py-3 text-sm font-bold text-pm-gold-light">Inscription mannequin</Link><Link href="/casting-formulaire" className="inline-flex min-h-12 items-center justify-center border border-white/25 px-6 py-3 text-sm font-bold">Candidater</Link></div>
+        <div className="grid gap-3"><Link href="/booker" className="inline-flex min-h-12 items-center justify-center bg-pm-gold px-6 py-3 text-sm font-extrabold text-black">Booker un talent ↗</Link><Link href="/inscription/mannequin" className="inline-flex min-h-12 items-center justify-center border border-pm-gold/55 px-6 py-3 text-sm font-bold text-pm-gold-light">Inscription mannequin</Link><Link href="/casting-formulaire" className="inline-flex min-h-12 items-center justify-center border border-white/25 px-6 py-3 text-sm font-bold">Candidater</Link></div>
       </div>
     </section>
 

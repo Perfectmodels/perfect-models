@@ -18,9 +18,9 @@ export default async function Page() {
     <main className="min-h-screen bg-pm-ivory text-pm-ink">
       <VisualMasthead
         eyebrow="Roster officiel · Perfect Models Management"
-        title="Les talents"
-        accent="que nous représentons."
-        description="Runway, éditorial, commercial et image : découvrez les profils officiellement publiés par l’agence, avec une expérience pensée comme un véritable book collectif."
+        title="Catalogue"
+        accent="des talents"
+        description="Runway, éditorial, commercial et image : découvrez les profils officiellement publiés par la maison PMM."
         images={images}
         tone="coral"
         primary={{ label: 'Explorer le roster', href: '#roster' }}

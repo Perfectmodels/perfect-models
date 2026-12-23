@@ -1,11 +1,11 @@
 :root {
-  --pmm-black: #050505;
-  --pmm-ink: #0b0b0b;
+  --pmm-black: #111412;
+  --pmm-ink: #191C1A;
   --pmm-white: #ffffff;
-  --pmm-ivory: #f7f5ef;
-  --pmm-gold: #c6a15b;
-  --pmm-gold-light: #d8c28d;
-  --pmm-gold-deep: #8a6f3b;
+  --pmm-ivory: #F8FAF6;
+  --pmm-gold: #C89B54;
+  --pmm-gold-light: #EFBE74;
+  --pmm-gold-deep: #7C5816;
 }
 
 ::selection {
@@ -19,7 +19,7 @@ body {
 }
 
 .brand-gradient {
-  background: linear-gradient(112deg, #050505 0%, #111111 58%, #8a6f3b 100%) !important;
+  background: linear-gradient(112deg, #111412 0%, #111111 58%, #7C5816 100%) !important;
 }
 
 .soft-section::before {
@@ -72,7 +72,7 @@ body {
 .control-button--soft {
   border: 1px solid rgba(5,5,5,.18) !important;
   background: #fff !important;
-  color: #050505 !important;
+  color: #111412 !important;
 }
 
 .control-button--soft:hover {
@@ -94,4 +94,133 @@ a:focus-visible {
   .control-card {
     border-radius: 0 !important;
   }
+}
+
+/* Maison PMM / Architectural Crisp — shared tokens and scoped surface treatments. */
+:root {
+  --maison-primary: #00241A;
+  --maison-emerald: #0E3B2E;
+  --maison-gold: #C89B54;
+  --maison-ivory: #F8FAF6;
+  --maison-hairline: #C0C8C3;
+  --maison-dark: #111412;
+  --maison-dark-low: #191C1A;
+  --maison-dark-panel: #1D201E;
+  --maison-dark-high: #282B28;
+  --maison-dark-text: #E1E3DF;
+  --maison-dark-muted: #C0C8C3;
+  --maison-dark-border: #414845;
+  --maison-control-radius: 4px;
+  --maison-panel-radius: 8px;
+}
+.maison-public, .maison-member { color: #191C1A; background: var(--maison-ivory); }
+.maison-public main [class*="max-w-[1550px]"],
+.maison-public main [class*="max-w-[1700px]"],
+.maison-public main [class*="max-w-[1600px]"] { max-width: 1440px; }
+.maison-public .african-trim { height: 4px; background: var(--maison-emerald); }
+.maison-public .soft-section::before { display: none; }
+.maison-public .editorial-kicker, .maison-member .editorial-kicker {
+  font-size: 12px; letter-spacing: .10em; font-weight: 700;
+}
+.maison-public .color-card, .maison-public .photo-card,
+.maison-member .control-card, .control-card, .glass-card {
+  border: 1px solid var(--maison-hairline) !important;
+  border-radius: var(--maison-panel-radius) !important;
+  box-shadow: none !important; backdrop-filter: none !important;
+}
+.control-kicker { font-size: 11px; letter-spacing: .1em; font-weight: 700; }
+.maison-public :is(button,input,textarea,select),
+.maison-member :is(button,input,textarea,select),
+.maison-admin :is(button,input,textarea,select),
+.pmm-button, .control-button, .btn-premium {
+  border-radius: var(--maison-control-radius) !important;
+}
+.maison-public :is(a,button,input,textarea,select),
+.maison-member :is(a,button,input,textarea,select),
+.maison-admin :is(a,button,input,textarea,select) {
+  transition-property: color, background-color, border-color, opacity, transform, outline-color;
+  transition-duration: 120ms; transition-timing-function: ease-out;
+}
+.maison-public :is(a,button,input,textarea,select):focus-visible,
+.maison-member :is(a,button,input,textarea,select):focus-visible,
+.maison-admin :is(a,button,input,textarea,select):focus-visible {
+  outline: 2px solid var(--maison-gold) !important; outline-offset: 3px;
+}
+.control-button, .control-button--soft {
+  min-height: 44px; font-size: 11px; font-weight: 700; letter-spacing: .06em;
+}
+.control-button { background: var(--maison-emerald); }
+.control-button--soft { color: var(--maison-emerald) !important; border-color: var(--maison-hairline) !important; }
+.control-button--soft:hover { background: #EDEEEB !important; border-color: var(--maison-emerald) !important; }
+.maison-admin {
+  color: var(--maison-dark-text);
+  background: var(--maison-dark);
+  color-scheme: dark;
+}
+.maison-admin aside, .maison-admin-workspace .control-card,
+.maison-admin > div > header {
+  background: var(--maison-dark-low) !important;
+  border-color: var(--maison-dark-border) !important;
+  color: var(--maison-dark-text);
+  backdrop-filter: none !important; box-shadow: none !important;
+}
+.maison-admin .control-card,
+.maison-admin-workspace :is([class~="bg-white"],[class~="bg-pm-paper"],[class~="bg-pm-ivory"],[class~="bg-pm-peach"],[class~="bg-pm-sand"],[class~="bg-pm-mint"],[class~="bg-pm-lilac"],[class~="bg-pm-sky"],[class*="bg-white/"]:not([class*="bg-white/10"]):not([class*="bg-white/5"])) {
+  background-color: var(--maison-dark-panel) !important;
+  color: var(--maison-dark-text);
+}
+.maison-admin :is([class*="text-pm-ink/"],[class*="text-pm-wine/"],[class~="text-pm-ink"],[class~="text-pm-wine"]) { color: var(--maison-dark-muted) !important; }
+.maison-admin :is([class*="border-pm-ink"],[class*="divide-pm-ink"] > :not([hidden]) ~ :not([hidden])) { border-color: var(--maison-dark-border) !important; }
+.maison-admin .control-kicker { color: var(--maison-dark-muted) !important; }
+.maison-admin :is(a,button):is([class~="bg-pm-ink"],[class~="bg-pm-wine"]) { background: var(--maison-emerald); color: #BFECD9 !important; }
+.maison-admin :is([class~="bg-pm-gold"],[class~="bg-pm-coral"]) { color: #191C1A !important; }
+.maison-admin :is(input,textarea,select) {
+  background: var(--maison-dark) !important;
+  color: var(--maison-dark-text) !important;
+  border: 1px solid var(--maison-dark-border) !important;
+}
+.maison-admin :is(input,textarea)::placeholder { color: #8A938E !important; }
+.maison-admin :is(input[type="checkbox"],input[type="radio"]) { accent-color: var(--maison-gold); }
+.maison-admin option { color: var(--maison-dark-text); background: var(--maison-dark); }
+.maison-admin [class*="rounded-[1."], .maison-admin [class*="rounded-[2."],
+.maison-admin .rounded-2xl, .maison-admin .rounded-3xl,
+.maison-member [class*="rounded-[1."], .maison-member [class*="rounded-[2."],
+.maison-member .rounded-3xl { border-radius: var(--maison-panel-radius) !important; }
+.maison-admin [class*="shadow-["], .maison-admin .shadow-lg, .maison-admin .shadow-2xl,
+.maison-member [class*="shadow-["] { box-shadow: none !important; }
+.maison-admin [class~="bg-pm-ink"], .maison-admin [class~="bg-pm-wine"] { background-color: var(--maison-emerald); }
+.maison-admin :is([class~="bg-pm-gold"],[class~="bg-pm-coral"]) :is([class~="text-white"],[class~="text-pm-ink"]) { color: #191C1A !important; }
+.maison-admin [class*="hover:bg-pm-peach"]:hover { background-color: var(--maison-dark-high) !important; }
+.maison-admin table { font-variant-numeric: tabular-nums; }
+.maison-admin thead { color: var(--maison-dark-muted); }
+.maison-admin td, .maison-admin th { border-color: var(--maison-dark-border) !important; }
+.maison-admin .control-button--soft { background: var(--maison-dark-high) !important; color: var(--maison-dark-text) !important; border-color: var(--maison-dark-border) !important; }
+.maison-admin .admin-messaging :is(input,textarea) { background: var(--maison-dark) !important; color: var(--maison-dark-text) !important; }
+.maison-admin .admin-messaging [class*="bg-white"] { background-color: var(--maison-dark-panel) !important; }
+.maison-admin .admin-messaging [class*="text-white"] { color: var(--maison-dark-text) !important; }
+.maison-admin nav[aria-label="Navigation de gestion"] a { min-height: 40px; }
+.maison-admin nav[aria-label="Navigation de gestion"] a[aria-current="page"] { color: #BFECD9 !important; background: var(--maison-emerald); }
+.maison-admin nav[aria-label="Navigation de gestion"] section > p { font-size: 10px; color: #A3D0BE !important; letter-spacing: .1em; }
+.maison-member nav[aria-label="Navigation espace mannequin"] a[aria-current="page"] { box-shadow: none; }
+@media (max-width: 639px) {
+  .maison-public .control-kicker, .maison-member .control-kicker { font-size: 10px; }
+  .maison-admin main { padding: 16px; }
+  .maison-admin th, .maison-admin td { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .maison-admin *, .maison-public *, .maison-member * { transition-duration: 0.01ms!important; animation-duration: .01ms!important; animation-iteration-count: 1!important; }
+}
+
+/* Coordinated dark shell surfaces and accessible status/metric foregrounds. */
+.maison-admin :is(.maison-search-panel, .maison-search-trigger, .maison-mobile-close) {
+  background-color: var(--maison-dark-panel) !important;
+  color: var(--maison-dark-text) !important;
+  border-color: var(--maison-dark-border) !important;
+}
+.maison-admin-workspace [class~="bg-pm-sage"]:not([class~="text-pm-teal"]) {
+  background-color: var(--maison-dark-panel) !important;
+  color: var(--maison-dark-text);
+}
+.maison-admin-workspace [class~="bg-pm-mint"] [class~="text-pm-teal"] {
+  color: #A3D0BE !important;
 }

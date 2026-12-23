@@ -23,10 +23,10 @@ const Layout: React.FC<{ children: React.ReactNode; runtimeData?: RuntimeData | 
     pathname.startsWith('/profil') ||
     pathname.startsWith('/formations') ||
     pathname.startsWith('/formation/')
-  ) return <>{children}</>;
+  ) return <div className="maison-member">{children}</div>;
 
   return (
-    <div className="flex min-h-screen flex-col bg-pm-ivory font-montserrat">
+    <div className="maison-public flex min-h-screen flex-col bg-pm-ivory font-montserrat">
       <AnnouncementMarquee />
       <Header />
       <main className="flex-grow">

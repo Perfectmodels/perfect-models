@@ -7,13 +7,13 @@ export default function Page() {
   return (
     <main className="min-h-screen bg-pm-ivory text-pm-ink">
       <div className="grid min-h-screen lg:grid-cols-[1.05fr_.95fr]">
-        <section className="relative hidden overflow-hidden border-r border-pm-ink/10 bg-pm-peach p-10 lg:flex lg:flex-col lg:justify-between xl:p-14">
-          <div className="absolute -left-16 bottom-0 font-playfair text-[18rem] font-black italic leading-none text-pm-wine/[.05]">PMM</div>
-          <div className="absolute -right-20 -top-24 h-96 w-96 rounded-full bg-pm-gold-light/55 blur-3xl" />
-          <p className="editorial-kicker relative text-pm-wine">Perfect Models Management</p>
+        <section className="relative hidden overflow-hidden border-r border-pm-ink/10 bg-pm-wine text-white p-10 lg:flex lg:flex-col lg:justify-between xl:p-14">
+          <div className="absolute -left-16 bottom-0 font-playfair text-[18rem] font-black italic leading-none text-white/5">PMM</div>
+          <div className="absolute inset-x-10 top-24 h-px bg-pm-gold/50" aria-hidden="true" />
+          <p className="editorial-kicker relative text-pm-gold-light">Perfect Models Management</p>
           <div className="relative max-w-xl pb-10">
-            <h1 className="font-playfair text-7xl font-black italic leading-[.9] tracking-[-.05em] xl:text-8xl">Votre espace. Votre carrière.</h1>
-            <p className="mt-6 max-w-md text-sm leading-7 text-pm-ink/55">Accédez à votre profil, vos informations agence et aux outils réservés aux membres Perfect Models Management.</p>
+            <h1 className="font-playfair text-5xl font-semibold leading-tight xl:text-[64px]">Rejoignez l’élite du mannequinat en Afrique centrale.</h1>
+            <p className="mt-6 max-w-md text-sm leading-7 text-white/75">Accédez à votre profil, vos informations agence et aux outils réservés aux membres Perfect Models Management.</p>
           </div>
         </section>
         <section className="flex min-h-screen items-center justify-center px-5 py-12 sm:px-8 lg:px-12">

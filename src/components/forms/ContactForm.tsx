@@ -2,12 +2,12 @@
 
 import { useId, useState } from 'react';
 
-const field = 'min-h-12 w-full rounded-xl border border-white/20 bg-white/[.06] px-4 py-3 text-[15px] text-white outline-none transition placeholder:text-white/35 hover:border-white/35 focus-visible:border-pm-gold focus-visible:ring-4 focus-visible:ring-pm-gold/15';
+const field = 'min-h-12 w-full rounded-sm border border-white/20 bg-white/[.06] px-4 py-3 text-[15px] text-white outline-none transition placeholder:text-white/35 hover:border-white/35 focus-visible:border-pm-gold focus-visible:ring-4 focus-visible:ring-pm-gold/15';
 const label = 'mb-2 block text-xs font-extrabold uppercase tracking-[.1em] text-white/70';
 
-export default function ContactForm() {
+export default function ContactForm({ initialSubject = '' }: { initialSubject?: string }) {
   const baseId = useId();
-  const [form, setForm] = useState({ name: '', email: '', phone: '', subject: '', message: '' });
+  const [form, setForm] = useState({ name: '', email: '', phone: '', subject: initialSubject, message: '' });
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState('');
@@ -22,7 +22,7 @@ export default function ContactForm() {
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(payload.error || 'Envoi impossible.');
       setDone(true);
-      setForm({ name: '', email: '', phone: '', subject: '', message: '' });
+      setForm({ name: '', email: '', phone: '', subject: initialSubject, message: '' });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Envoi impossible.');
     } finally {
@@ -49,7 +49,7 @@ export default function ContactForm() {
         <div><label htmlFor={`${baseId}-subject`} className={label}>Objet</label><select id={`${baseId}-subject`} name="subject" className={field} value={form.subject} onChange={(e) => update('subject', e.target.value)}><option value="" className="text-pm-ink">Sélectionner un sujet</option><option className="text-pm-ink">Booking mannequin</option><option className="text-pm-ink">Partenariat</option><option className="text-pm-ink">Casting / candidature</option><option className="text-pm-ink">Formation</option><option className="text-pm-ink">Perfect Fashion Day</option><option className="text-pm-ink">Presse / média</option><option className="text-pm-ink">Autre demande</option></select></div>
       </div>
       <div><label htmlFor={`${baseId}-message`} className={label}>Votre message <span aria-hidden="true">*</span></label><textarea id={`${baseId}-message`} name="message" className={`${field} min-h-40 resize-y`} required placeholder="Décrivez votre demande…" value={form.message} onChange={(e) => update('message', e.target.value)} /></div>
-      <div aria-live="assertive">{error && <p id={`${baseId}-error`} role="alert" className="rounded-xl border border-red-300/30 bg-red-500/10 px-4 py-3 text-sm font-semibold text-red-100">{error}</p>}</div>
+      <div aria-live="assertive">{error && <p id={`${baseId}-error`} role="alert" className="rounded-sm border border-red-300/30 bg-red-500/10 px-4 py-3 text-sm font-semibold text-red-100">{error}</p>}</div>
       <div className="pt-2"><button disabled={busy} className="pmm-button pmm-button--light min-h-12 disabled:cursor-not-allowed disabled:opacity-50">{busy ? 'Envoi…' : 'Envoyer le message'} <span aria-hidden="true">↗</span></button></div>
     </form>
   );

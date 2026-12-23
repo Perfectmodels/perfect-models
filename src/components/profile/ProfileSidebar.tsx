@@ -39,13 +39,13 @@ function NavItems({ pathname, compact = false }: { pathname: string; compact?: b
             key={item.href}
             href={item.href}
             aria-current={active ? 'page' : undefined}
-            className={`group flex min-w-0 items-center gap-3 rounded-2xl px-4 py-3.5 text-sm font-bold transition ${
+            className={`group flex min-w-0 items-center gap-3 rounded-md px-4 py-3.5 text-sm font-bold transition ${
               active
-                ? 'bg-pm-wine text-white shadow-[0_12px_30px_rgba(125,31,77,.18)]'
+                ? 'bg-pm-wine text-white '
                 : 'bg-white/70 text-pm-ink/65 hover:bg-pm-peach hover:text-pm-wine'
             }`}
           >
-            <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl ${active ? 'bg-white/12' : 'bg-pm-ivory'}`}>
+            <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-sm ${active ? 'bg-white/12' : 'bg-pm-ivory'}`}>
               <Icon size={17} aria-hidden="true" />
             </span>
             <span className="min-w-0 break-words leading-5">{item.label}</span>
@@ -61,9 +61,9 @@ export default function ProfileSidebar() {
 
   return (
     <>
-      <aside className="hidden min-w-0 border-r border-pm-ink/10 bg-white/75 lg:block">
+      <aside className="hidden min-w-0 border-r border-pm-ink/10 bg-white lg:block">
         <div className="sticky top-0 flex h-screen min-w-0 flex-col overflow-y-auto p-5 xl:p-6">
-          <div className="rounded-[1.7rem] bg-pm-ink p-5 text-white">
+          <div className="rounded-lg bg-pm-ink p-5 text-white">
             <span className="grid h-11 w-11 place-items-center rounded-full bg-pm-gold text-pm-ink">
               <BadgeCheck size={20} aria-hidden="true" />
             </span>
@@ -77,7 +77,7 @@ export default function ProfileSidebar() {
       </aside>
 
       <div className="min-w-0 border-b border-pm-ink/10 bg-white/80 p-3 lg:hidden">
-        <details className="group min-w-0 rounded-2xl border border-pm-ink/10 bg-pm-ivory">
+        <details className="group min-w-0 rounded-md border border-pm-ink/10 bg-pm-ivory">
           <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-black text-pm-ink marker:content-none">
             <span className="flex min-w-0 items-center gap-3"><Menu size={18} className="shrink-0 text-pm-wine"/><span className="min-w-0 break-words">Menu de mon espace</span></span>
             <span className="shrink-0 text-[9px] uppercase tracking-[.12em] text-pm-ink/40 group-open:hidden">Ouvrir</span>

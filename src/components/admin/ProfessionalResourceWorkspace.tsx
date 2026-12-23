@@ -23,8 +23,8 @@ const TONES: Record<WorkspaceTone, string> = {
 
 function KpiCard({ label, value, tone = 'slate' }: { label: string; value: number | string; tone?: WorkspaceTone }) {
   return (
-    <div className={`rounded-[1.35rem] p-4 ${TONES[tone]}`}>
-      <p className="text-[10px] font-black uppercase tracking-[.14em] opacity-55">{label}</p>
+    <div className={`rounded-md p-4 ${TONES[tone]}`}>
+      <p className="text-xs font-bold uppercase tracking-[.08em]">{label}</p>
       <p className="mt-2 font-playfair text-3xl font-semibold">{value}</p>
     </div>
   );
@@ -43,14 +43,14 @@ export default function ProfessionalResourceWorkspace({
 }) {
   return (
     <div className="space-y-6 pb-10 text-pm-ink">
-      <section className="overflow-hidden rounded-[2.2rem] bg-pm-ink text-white shadow-[0_22px_70px_rgba(65,38,32,.14)]">
-        <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.2fr_.8fr] lg:p-10">
+      <section className="overflow-hidden rounded-lg bg-pm-ink text-white ">
+        <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.2fr_.8fr] lg:p-8">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[.06] px-3 py-1.5 text-[10px] font-black uppercase tracking-[.18em] text-pm-gold-light">
               <BriefcaseBusiness size={14} /> {config.family}
             </div>
             <p className="mt-6 text-[10px] font-black uppercase tracking-[.2em] text-white/40">{config.kicker}</p>
-            <h1 className="mt-3 max-w-4xl font-playfair text-4xl font-semibold leading-[.98] sm:text-6xl">{title}</h1>
+            <h1 className="mt-3 max-w-4xl font-playfair text-4xl font-semibold leading-tight sm:text-5xl">{title}</h1>
             <p className="mt-5 max-w-3xl text-sm leading-7 text-white/58 sm:text-base">{config.mission}</p>
           </div>
           <div className="grid grid-cols-2 gap-3 self-end">
@@ -65,7 +65,7 @@ export default function ProfessionalResourceWorkspace({
 
       <div className="grid gap-5 2xl:grid-cols-[1fr_21rem]">
         <div className="space-y-5">
-          <section className="rounded-[1.8rem] border border-pm-ink/[.08] bg-white p-5 shadow-[0_16px_55px_rgba(91,46,37,.05)] sm:p-6">
+          <section className="rounded-lg border border-pm-ink/[.08] bg-white p-5  sm:p-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[.18em] text-pm-coral"><Workflow size={14} /> Processus métier</p>
@@ -75,7 +75,7 @@ export default function ProfessionalResourceWorkspace({
             </div>
             <div className="mt-6 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
               {config.workflow.map((stage, index) => (
-                <article key={stage.label} className="relative rounded-[1.35rem] bg-pm-ivory p-4">
+                <article key={stage.label} className="relative rounded-md bg-pm-ivory p-4">
                   <div className="flex items-center justify-between">
                     <span className="grid h-8 w-8 place-items-center rounded-full bg-pm-wine text-xs font-black text-white">{index + 1}</span>
                     {index < config.workflow.length - 1 ? <ArrowUpRight size={16} className="text-pm-ink/20" /> : <CheckCircle2 size={16} className="text-emerald-600" />}
@@ -108,7 +108,7 @@ export default function ProfessionalResourceWorkspace({
         </div>
 
         <aside className="space-y-4">
-          <section className="rounded-[1.7rem] bg-pm-wine p-5 text-white">
+          <section className="rounded-md bg-pm-wine p-5 text-white">
             <p className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[.16em] text-pm-gold-light"><Sparkles size={14} /> Centre d’actions</p>
             <div className="mt-4 space-y-2">
               {config.actions.map((action) => (
@@ -122,7 +122,7 @@ export default function ProfessionalResourceWorkspace({
             </div>
           </section>
 
-          <section className="rounded-[1.7rem] border border-pm-ink/[.08] bg-white p-5">
+          <section className="rounded-md border border-pm-ink/[.08] bg-white p-5">
             <p className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[.16em] text-pm-coral"><CircleAlert size={14} /> Règles métier</p>
             <div className="mt-4 space-y-3">
               {config.rules.map((rule) => (
@@ -131,7 +131,7 @@ export default function ProfessionalResourceWorkspace({
             </div>
           </section>
 
-          <section className="rounded-[1.7rem] bg-pm-peach p-5">
+          <section className="rounded-md bg-pm-peach p-5">
             <p className="text-[10px] font-black uppercase tracking-[.16em] text-pm-wine">Qualité opérationnelle</p>
             <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/70"><div className="h-full rounded-full bg-pm-wine" style={{ width: `${snapshot.completeness}%` }} /></div>
             <p className="mt-3 font-playfair text-3xl font-semibold text-pm-wine">{snapshot.completeness}%</p>
